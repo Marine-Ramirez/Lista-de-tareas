@@ -1,0 +1,42 @@
+import tkinter as tk
+
+ventana = tk.Tk()
+ventana.title("Lista de Tareas")
+ventana.geometry("400x350")
+
+entrada = tk.Entry(ventana, width=35)
+entrada.pack(pady=10)
+
+lista = tk.Listbox(ventana, width=45, height=12)
+lista.pack(pady=10)
+
+def agregar(event=None):
+    tarea = entrada.get().strip()
+    if tarea:
+        lista.insert(tk.END, "☐ " + tarea)
+        entrada.delete(0, tk.END)
+
+def completar(event=None):
+    if lista.curselection():
+        i = lista.curselection()[0]
+        texto = lista.get(i)
+        if texto.startswith("☐"):
+            lista.delete(i)
+            lista.insert(i, texto.replace("☐", "✔", 1))
+            lista.itemconfig(i, fg="gray")
+
+
+def eliminar():
+    if lista.curselection():
+        lista.delete(lista.curselection()[0])
+
+# Botones
+tk.Button(ventana, text="Añadir Tarea", command=agregar).pack(pady=2)
+tk.Button(ventana, text="Marcar como Completada", command=completar).pack(pady=2)
+tk.Button(ventana, text="Eliminar Tarea", command=eliminar).pack(pady=2)
+
+# Eventos
+entrada.bind("<Return>", agregar)          # Enter para añadir
+lista.bind("<Double-Button-1>", completar) # Doble clic para completar
+
+ventana.mainloop()
